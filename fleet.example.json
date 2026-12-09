@@ -1,0 +1,1 @@
+[{"name":"portal-docker","version":"12.8.0","deployment":"docker","machinekey":"Vskoproizvolny Salt par Chivreski"},{"name":"portal-package","version":"12.8.0","deployment":"package"},{"name":"portal-patched","version":"12.9.1","deployment":"docker"},{"name":"portal-windows","version":"12.8.0","deployment":"windows","machinekey":"rotated-custom-key"}]
