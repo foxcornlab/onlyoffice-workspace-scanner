@@ -13,7 +13,7 @@ The third is local:
 
 - `CVE-2026-142121` (`CWE-269`) — in `Docker` deployments the `onlyoffice` service account can run service-management commands with excessive passwordless `sudo` rights, reaching root inside the container. Local access is required.
 
-All three are fixed in `Workspace 12.9.0`, released `18 Nov 2026` (`12.9.1` is current). No exploitation in the wild and no `CISA KEV` entry had been reported for any of the three as of `9 Dec 2026`. A public token-forging tool for `CVE-2026-142118` has been reported, so the default-key check below is not theoretical.
+All three are fixed in `Workspace 12.9.0`, released `18 Nov 2026` (`12.9.1` is current). No exploitation in the wild and no `CISA KEV` entry had been reported for any of the three as of `9 Dec 2026`. `CVE-2026-142119` entered `CISA KEV` on `15 Dec 2026`, due `18 Dec 2026`, forensic triage required, so treat that one as exploited; the other two are not in `KEV` as of `18 Dec 2026`. A public token-forging tool for `CVE-2026-142118` has been reported, so the default-key check below is not theoretical.
 
 ## `what this does`
 
@@ -81,6 +81,7 @@ Exit codes: `0` patched / not affected / not exposed, `1` vulnerable, `2` unknow
 ## `sources`
 
 - `CVE-2026-142118`, `CVE-2026-142119`, `CVE-2026-142121` records, published `7 Dec 2026` (`Airbus` CNA) — the `9.8` / `9.8` / `8.8` scores, the affected ranges and the `12.9.0` fix. No `CVSS 4.0` score is published for any of the three.
+- `CISA KEV` — `CVE-2026-142119` added `15 Dec 2026`, due `18 Dec 2026`, forensic triage required; `CVE-2026-142118` / `CVE-2026-142121` not in `KEV` as of `18 Dec 2026`
 - `ONLYOFFICE` `Workspace v12.9.0` release notes, `18 Nov 2026` — per-installation signing secrets, `ViewState MAC` validation on `Mono`, narrowed `Docker` service-account rights, `Node.js 24.22.1` requirement. `12.9.1` image released `26 Nov 2026`.
 - `Ostorlab` write-up, `7 Dec 2026` — the default-key mechanics, the `Docker` vs package key behaviour, the config and machinekey file paths, the `12.9.1.1989` tag.
 - No `nuclei` template for `CVE-2026-142118` or `CVE-2026-142119` exists as of `9 Dec 2026` (both canonical paths return `404`), and no dedicated public version-grading scanner was found. The write-ups above give manual check commands only; this tool automates them.
